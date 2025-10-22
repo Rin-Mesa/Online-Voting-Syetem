@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Online Voting System</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="header">
+        <h1>Online Voting System</h1>
+    </div>
+
+    <nav>
+        {% if session.email %}
+        <a href="{{ url_for('vote') }}">Vote</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+        {% endif %}
+        <a href="{{ url_for('results') }}">Results</a>
+        {% if session.email %}
+        {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </nav>
+
+    <div class="container">
+        {% if session.email %}
+        <div class="success">
+            <p>Logged in as: {{ session.email }}</p>
+        </div>
+        {% else %}
+        <h2>Welcome to the Online Voting System</h2>
+        <p style="text-align: center;">Please login or register to participate in the voting process.</p>
+        {% endif %}
+    </div>
+</body>
+
+</html>

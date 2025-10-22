@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Vote</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="header">
+        <h1>Online Voting System</h1>
+    </div>
+
+    <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('results') }}">Results</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <h2>Cast Your Vote</h2>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    {% for message in messages %}
+    <div class="flash-message">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <form method="post" action="{{ url_for('vote') }}">
+        {% if candidates and candidates|length > 0 %}
+        <ul>
+            {% for candidate in candidates %}
+            <li>
+                <input type="radio" name="candidate" value="{{ candidate['id'] }}" id="candidate_{{ candidate['id'] }}" required>
+                <label for="candidate_{{ candidate['id'] }}">{{ candidate['name'] }}</label>
+            </li>
+            {% endfor %}
+        </ul>
+        <input type="submit" value="Submit Vote">
+        {% else %}
+        <div class="flash-message">No candidates are available yet. Please check back later.</div>
+        <input type="submit" value="Submit Vote" disabled>
+        {% endif %}
+    </form>
+</body>
+
+</html>
